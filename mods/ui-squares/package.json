@@ -1,0 +1,25 @@
+{
+  "name": "dsh-mods-ui-squares",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sidebar squares for the dsh mods: a persona plaza and a SkillHub skills plaza, shipped as a prebuilt browser-half bundle",
+  "exports": {
+    "./client": {
+      "default": "./lib/client.js"
+    }
+  },
+  "files": [
+    "lib/client.js",
+    "src"
+  ],
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
+    }
+  }
+}

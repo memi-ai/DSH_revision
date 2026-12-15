@@ -1,0 +1,26 @@
+{
+  "name": "dsh-mods-skin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Whole-app skins for dsh: custom-property overrides painted after the theme sheet, switchable at runtime",
+  "exports": {
+    "./client": {
+      "default": "./lib/client.js"
+    }
+  },
+  "files": [
+    "lib/client.js",
+    "src"
+  ],
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  }
+}

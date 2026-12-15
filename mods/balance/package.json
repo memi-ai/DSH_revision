@@ -1,0 +1,28 @@
+{
+  "name": "dsh-mods-balance",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "DeepSeek account balance: same-origin /mods/balance route, an account_balance agent tool, and a browser half that shows the number on screen and in settings",
+  "exports": {
+    "./client": {
+      "default": "./lib/client.js"
+    }
+  },
+  "files": [
+    "lib/client.js",
+    "src"
+  ],
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-chat",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}

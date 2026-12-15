@@ -1,0 +1,99 @@
+# mods.patch.yml — the only integration point between these mods and dsh.
+#
+# Nothing under this directory edits a first-party package. The patch is applied
+# as a profile overlay (`dsh web --patch ./mods/mods.patch.yml`), so `git diff`
+# against upstream stays empty and every row below can be disabled by deleting
+# one line.
+#
+# Relative `name` entries are anchored to this file and load through the CLI's
+# tsx loader: the mods run from TypeScript source, with the same resolution the
+# rest of the repository uses.
+#
+# Rows are inserted at the host layer on purpose. Host-scope tools and prompt
+# sections are inherited by every agent, so a mod never has to restate the
+# standard preset's forty-row tool roster to add one tool.
+
+- insert:
+    # Cross-session memory: automatic prompt injection plus remember/recall/forget.
+    - id: mods-memoria
+      name: './memoria/src/index.ts'
+      config:
+        maxInject: 10
+        autoCapture: true
+
+    # Hot-swappable personas: one dynamic prompt section plus /persona.
+    - id: mods-persona-stage
+      name: './persona-stage/src/index.ts'
+      config:
+        initial: off
+
+    # Safety officer: pre-execute risk gate plus the JSONL audit trail.
+    - id: mods-marshal
+      name: './marshal/src/index.ts'
+      config:
+        enabled: true
+        mode: ask
+        protectOutsideWorkspace: true
+        audit: true
+
+    # Background inspector: read-only environment sweep on a timer.
+    - id: mods-patrol
+      name: './patrol/src/index.ts'
+      config:
+        enabled: true
+        intervalMinutes: 30
+        runOnStart: true
+        notifySession: true
+
+    # Plugin market over the real GitHub `dsh-plugin` topic.
+    - id: mods-bazaar
+      name: './bazaar/src/index.ts'
+      config:
+        topic: dsh-plugin
+        pageSize: 50
+        staleHours: 6
+
+    # Tencent SkillHub bridge: same-origin /mods/skills route plus a search tool.
+    - id: mods-skillhub
+      name: './skillhub/src/index.ts'
+      config:
+        apiBase: https://api.skillhub.tencent.com
+        limit: 24
+        cacheSeconds: 300
+
+    # Sidebar squares (人格广场 / 技能广场). Host half is a no-op row whose only
+    # job is to make the package's `dsh.client` bundle discoverable.
+    - id: mods-ui-squares
+      name: './ui-squares/src/index.ts'
+
+    # Whole-app skins: custom-property overrides painted after the theme sheet.
+    - id: mods-skin
+      name: './skin/src/index.ts'
+      config:
+        initial: factory
+
+    # Account balance: /mods/balance reads api.deepseek.com/user/balance with the
+    # stored DEEPSEEK_API_KEY; the client half paints a fixed pill and a 账户余额
+    # settings page.
+    - id: mods-balance
+      name: './balance/src/index.ts'
+
+    # Computer Use (Windows) — disabled after a real conflict was found.
+    #
+    # DS-Bot already ships its own 电脑操控 provider (设置 → 工具 → 电脑操控), and
+    # `@deepseek-ai/dsh-computer-use` is an *exclusive* named registry: with both
+    # registered, the panel says「另一个电脑操控提供方正在运行」and no provider ever
+    # becomes ready, so the bot gets no computer tools at all. Leaving DS-Bot's own
+    # provider alone is the working configuration; these rows stay here only as the
+    # record of how to re-enable the dsh-native one if DS-Bot's ever goes away.
+    #
+    # - id: cua-provider-registry
+    #   name: '@deepseek-ai/dsh-computer-use'
+    # - id: cua-windows
+    #   name: '@deepseek-ai/dsh-cua-windows'
+    #   inject: [cuaInputPreference]
+    #   config:
+    #     agentPreset: ptc
+    #     helperPath: '<dsh-repo>/packages/experimental/cua-windows/native/bin/win-x64/dsh-cua-windows.exe'
+    # - id: ui-cua
+    #   name: '@deepseek-ai/dsh-cua'
