@@ -1,4 +1,6 @@
-# dsh-mods
+# DSH_revision / dsh-mods
+
+> DSH 官方版本的魔改版：增加 DS_BOT 互相切换、整站换肤与其它外观样式。
 
 给 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（`dsh`）用的一套插件包：长期记忆、人格切换、安全官、巡检机器人、插件市场、腾讯 SkillHub 技能桥、侧边栏广场、整站换肤（含 Claude 模式）和账户余额。
 
